@@ -1,12 +1,37 @@
 ﻿using Bank;
+using System;
 
-Customer customer1 = new Customer("Rosen", "11111111");
-BankAccount account1 = new BankAccount(customer1, 1000000.99);
+class Program
+{
+    static void Main()
+    {
+        Console.WriteLine("=== Sistema Bancário FOA ===\n");
 
-Console.WriteLine("O nome do cliente da conta 1 é ", account1.Customer.Name);
+        Banco banco = new Banco("Banco FOA", 123);
+        Agencia agencia = new Agencia(1, "27310000", "24 99999-8888", banco);
 
-Console.WriteLine("O saldo da conta 1 é ", account1.Balance);
+        Cliente cliente1 = new Cliente("Igor", "12345678901", 22);
+        Cliente cliente2 = new Cliente("Guilherme", "10987654321", 25);
 
-Customer customer2 = new Customer("Pedro", "2222222");
-BankAccount account2 = new BankAccount(customer1, -1000.50);
+        Conta conta1 = new Conta(123456, cliente1, agencia, 1000.00);
+        Conta conta2 = new Conta(654321, cliente2, agencia, 2341.42);
 
+        if (!conta1.Valida || !conta2.Valida)
+        {
+            Console.WriteLine("Uma das contas não foi criada corretamente.");
+            return;
+        }
+
+        Console.WriteLine("\n--- Operações ---");
+        conta1.Depositar(500);
+        conta2.Sacar(200);
+        conta1.Transferir(conta2, 300);
+
+        Console.WriteLine("\n--- Saldos Finais ---");
+        Console.WriteLine($"Conta 1 ({conta1.Titular.Nome}): R${conta1.Saldo:F2}");
+        Console.WriteLine($"Conta 2 ({conta2.Titular.Nome}): R${conta2.Saldo:F2}");
+
+        Console.WriteLine($"\nBanco: {banco.Nome} | Agência: {agencia.Numero}");
+        Console.WriteLine("=====================================");
+    }
+}
